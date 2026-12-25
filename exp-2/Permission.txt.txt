@@ -1,0 +1,81 @@
+File permissions
+·	cat file1.txt
+·	ls -l file1.txt
+·	chmod 644 file1.txt
+·	chmod u+x file1.txt
+·	chmod g+w file1.txt
+·	chmod o-r file1.txt
+·	chmod 777 file1.txt
+·	chmod 755 file1.txt
+·	chmod 644 file1.txt
+·	chmod 600 file1.txt
+·	chmod 200 file1.txt
+·	chmod u+r file1.txt
+·	chmod 444 file1.txt
+·	echo "New Line" >> file1.txt
+·	chmod u+w file1.txt
+·	echo -e '#!/bin/bash\necho "Welcome to OS Lab"' > hello.sh
+·	chmod u+x hello.sh
+·	./hello.sh
+Ownership
+1.	whoami
+2.	id
+3.	sudo chown root:root file1.txt
+4.	sudo chown "$USER:$(id -gn)" file1.txt
+umask
+1.	original_umask=$(umask)
+2.	umask 022
+3.	touch sample1.txt
+4.	mkdir Folder1
+5.	ls -ld sample1.txt Folder1
+6.	umask 077
+7.	touch sample2.txt
+8.	mkdir Folder2
+9.	ls -ld sample2.txt Folder2
+10.	umask "$original_umask"
+Process management
+1.	ps
+2.	ps -e
+3.	ps -ef
+4.	ps aux
+5.	top
+6.	sleep 300 &
+7.	echo $!
+8.	kill 8678
+9.	sleep 300   # press Ctrl+Z
+10.	jobs
+11.	bg %1
+12.	fg %1
+Shell scripting
+1.	mkdir -p Source
+2.	touch Source/file1.txt Source/file2.txt Source/file3.txt Source/file4.csv
+3.	cat > file_management.sh   # script body below
+4.	chmod +x file_management.sh
+5.	./file_management.sh
+6.	ls Backup
+file_management.sh
+#!/bin/bash
+ 
+source="Source"
+backup="Backup"
+count=0
+ 
+if [ ! -d "$backup" ]
+then
+    mkdir "$backup"
+    echo "Backup directory created"
+fi
+ 
+for file in "$source"/*.txt
+do
+    if [ -f "$file" ]
+    then
+        if cp "$file" "$backup/"
+        then
+            echo "Copied: $file"
+            count=$((count+1))
+        fi
+    fi
+done
+ 
+echo "Total files copied: $count"
